@@ -57,6 +57,18 @@
 #define LUA_USE_C89	/* broadly, Windows is C89 */
 #endif
 
+/*
+** Arduino firmware is not a POSIX/desktop host environment. Keep the
+** standalone interpreter's host-only features out of embedded builds.
+*/
+#if defined(ARDUINO)
+#undef LUA_USE_LINUX
+#undef LUA_USE_MACOSX
+#undef LUA_USE_IOS
+#undef LUA_USE_POSIX
+#undef LUA_USE_DLOPEN
+#endif
+
 
 /*
 ** When POSIX DLL ('LUA_USE_DLOPEN') is enabled, the Lua stand-alone
